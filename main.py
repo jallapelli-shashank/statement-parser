@@ -75,14 +75,15 @@ async def extract_with_gemini(pdf_bytes: bytes) -> dict[str, Any]:
             {
                 "parts": [
                     {
-                        "text": (
-                            "Extract credit card statement details from this PDF. "
-                            "Return ONLY valid JSON with these exact keys: "
-                            '{ "last_four": "1234", "total_amount_due": 12450, '
-                            '"statement_month": "December", "statement_year": "2026" }. '
-                            "Use the exact 4-digit card suffix, numeric total amount due "
-                            "(no commas or currency symbols), full month name, and 4-digit year."
-                        )
+                      "text": (
+                          "Extract credit card statement details from this PDF. "
+                          "Return ONLY valid JSON with these exact keys: "
+                          '{ "last_four": "1234", "total_amount_due": 12450, '
+                          '"statement_month": "12", "statement_year": "2026" }. '
+                          "Use the exact 4-digit card suffix, numeric total amount due "
+                          "(no commas or currency symbols), 2-digit month number (01 to 12), "
+                          "and 4-digit year."
+                      )
                     },
                     {
                         "inline_data": {
