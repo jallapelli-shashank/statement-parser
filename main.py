@@ -153,6 +153,8 @@ async def find_card_and_insert_bill(user_id: str, extracted: dict[str, Any]) -> 
 
         return insert_res.json()
 
+@app.get("/")
+  return {"status": "ok"}
 
 @app.post("/parse-statement")
 async def parse_statement(
